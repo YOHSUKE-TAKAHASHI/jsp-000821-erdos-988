@@ -1,0 +1,7 @@
+'Jsp000821.erdos_988' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_openCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.tendsto_minCapDiscrepancy_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.schmidt_beck_minCapDiscrepancy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.jsp_000821' depends on axioms: [propext, Classical.choice, Quot.sound]

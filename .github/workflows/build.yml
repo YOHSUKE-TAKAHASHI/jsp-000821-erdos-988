@@ -1,0 +1,23 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+      - name: Axiom audit
+        shell: bash
+        run: |
+          lake env lean AxiomCheck.lean | tee audit.log
+          n=$(tr -s '\n ' ' ' < audit.log | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+          test "$n" -eq 7
+          ! grep -q sorryAx audit.log
