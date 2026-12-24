@@ -1,0 +1,168 @@
+Excerpt of the GitHub Actions job log, run 51624441000, job 159568089015 (supplement).
+Timestamps and colour codes removed.
+
+##[group]Run mkdir -p evidence
+mkdir -p evidence
+test "$(git -C proof rev-parse HEAD)" = "$PROOF_COMMIT"
+test -z "$(git -C proof status --porcelain)"
+echo "$AUDIT_SHA256  awards/skills/lean-verify/scripts/audit.py" | sha256sum -c -
+echo "$BASE_SHA256  proof/Jsp000821.lean" | sha256sum -c -
+(cd proof && sha256sum *.lean lakefile.toml lake-manifest.json lean-toolchain) \
+  | tee evidence/inputs.sha256
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+awards/skills/lean-verify/scripts/audit.py: OK
+proof/Jsp000821.lean: OK
+f29361d792dea914a03f9824bbaccf9cba4ba7b1fcd1e6bbb9c1ee4066b18f01  AxiomCheck.lean
+849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee  Jsp000821.lean
+3a494f5ef034b7b5d4306bad372c2082306e36fb51541b0afc23c4f8c647cf2f  Strengthened.lean
+e500283f6f1c655eefbef8f9f448cd40c350b74459afd8c0e6116ab42f241a59  StrengthenedAxiomCheck.lean
+a1f1e0f00487bd923f45c62a194f2210b6ce0099ebd190354a88e9349cbd1d0a  lakefile.toml
+a288f89176fb2c1392601b34aedd969d1130d9f3091da005194d160994a0b0d9  lake-manifest.json
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+[toolchain and Mathlib cache installation omitted; see the run log]
+##[group]Run {
+{
+  date -u +%Y-%m-%dT%H:%M:%SZ
+  uname -srm
+  lake --version
+  lake env lean --version
+  git -C .lake/packages/mathlib rev-parse HEAD
+} | tee ../evidence/environment.txt
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+2026-12-24T16:27:18Z
+Linux 7.0.0-1020-azure x86_64
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+##[group]Run test ! -e .lake/build/lib/lean/Jsp000821.olean
+test ! -e .lake/build/lib/lean/Jsp000821.olean
+test ! -e .lake/build/lib/lean/Strengthened.olean
+lake build 2>&1 | tee ../evidence/build.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+✔ [8706/8709] Built Jsp000821 (18s)
+⚠ [8708/8709] Built Strengthened (5.6s)
+warning: Strengthened.lean:441:2: Unused tactic linter: `change
+  binomTail (k + 1) ^ 2 * (((k + 1 : ℕ) : ℝ) + 1) ≤ binomTail k ^ 2 * ((k : ℝ) + 1)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Strengthened.lean:506:0: 'Jsp000821.Strengthened.minCapDiscrepancy_lower_bound_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strengthened.lean:507:0: 'Jsp000821.Strengthened.improved_l2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strengthened.lean:508:0: 'Jsp000821.Strengthened.card_le_114_mul_discrepancy_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strengthened.lean:509:0: 'Jsp000821.Strengthened.improved_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strengthened.lean:510:0: 'Jsp000821.Strengthened.card_le_144_mul_discrepancy_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strengthened.lean:511:0: 'Jsp000821.Strengthened.minCapDiscrepancy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8709 jobs).
+##[group]Run lake env lean "$AXIOMS_FILE" 2>&1 | tee ../evidence/axioms.log
+lake env lean "$AXIOMS_FILE" 2>&1 | tee ../evidence/axioms.log
+n=$(tr -s '\n ' ' ' < ../evidence/axioms.log \
+  | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+test "$n" -eq "$AXIOMS_COUNT"
+if grep -q sorryAx ../evidence/axioms.log; then exit 1; fi
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+'Jsp000821.Strengthened.weighted_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.shifted_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.shifted_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.improved_l2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.improved_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.card_le_144_mul_discrepancy_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.minCapDiscrepancy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.wallis_six_nineteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.card_le_114_mul_discrepancy_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.Strengthened.minCapDiscrepancy_lower_bound_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+##[group]Run jq --arg root "$GITHUB_WORKSPACE/proof" --arg commit "$PROOF_COMMIT" \
+jq --arg root "$GITHUB_WORKSPACE/proof" --arg commit "$PROOF_COMMIT" \
+  '.project.root = $root | .project.commit = $commit' \
+  "harness/verification/targets-$PART.json" > evidence/targets.json
+lake_bin="$(cd proof && elan which lake)"
+python3 awards/skills/lean-verify/scripts/audit.py run evidence/targets.json \
+  --out "$GITHUB_WORKSPACE/evidence/audit" --lake "$lake_bin"
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+/home/runner/work/jsp-000821-erdos-988/jsp-000821-erdos-988/evidence/audit/result.json
+##[group]Run checker="$(dirname "$(elan which lean)")/leanchecker"
+checker="$(dirname "$(elan which lean)")/leanchecker"
+test -x "$checker"
+lake env "$checker" "$MODULE" 2>&1 | tee ../evidence/leanchecker.log
+echo "leanchecker exit code: 0" | tee -a ../evidence/leanchecker.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+leanchecker exit code: 0
+##[group]Run test -z "$(git -C proof status --porcelain)"
+test -z "$(git -C proof status --porcelain)"
+(cd proof && sha256sum -c ../evidence/inputs.sha256)
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: supplement
+  PROOF_COMMIT: ce6169112aed768f6b965d29dff70b660eb5ef1e
+  MODULE: Strengthened
+  AXIOMS_FILE: StrengthenedAxiomCheck.lean
+  AXIOMS_COUNT: 10
+##[endgroup]
+AxiomCheck.lean: OK
+Jsp000821.lean: OK
+Strengthened.lean: OK
+StrengthenedAxiomCheck.lean: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+lean-toolchain: OK

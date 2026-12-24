@@ -1,0 +1,172 @@
+Excerpt of the GitHub Actions job log, run 51624441000, job 159568089562 (submitted).
+Timestamps and colour codes removed.
+
+##[group]Run mkdir -p evidence
+mkdir -p evidence
+test "$(git -C proof rev-parse HEAD)" = "$PROOF_COMMIT"
+test -z "$(git -C proof status --porcelain)"
+echo "$AUDIT_SHA256  awards/skills/lean-verify/scripts/audit.py" | sha256sum -c -
+echo "$BASE_SHA256  proof/Jsp000821.lean" | sha256sum -c -
+(cd proof && sha256sum *.lean lakefile.toml lake-manifest.json lean-toolchain) \
+  | tee evidence/inputs.sha256
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+awards/skills/lean-verify/scripts/audit.py: OK
+proof/Jsp000821.lean: OK
+f29361d792dea914a03f9824bbaccf9cba4ba7b1fcd1e6bbb9c1ee4066b18f01  AxiomCheck.lean
+849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee  Jsp000821.lean
+665051d7ab26261293059be814130866ad6be5a9857599eab8c679f29f79de9d  lakefile.toml
+a288f89176fb2c1392601b34aedd969d1130d9f3091da005194d160994a0b0d9  lake-manifest.json
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+[toolchain and Mathlib cache installation omitted; see the run log]
+##[group]Run {
+{
+  date -u +%Y-%m-%dT%H:%M:%SZ
+  uname -srm
+  lake --version
+  lake env lean --version
+  git -C .lake/packages/mathlib rev-parse HEAD
+} | tee ../evidence/environment.txt
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+2026-12-24T16:27:23Z
+Linux 7.0.0-1020-azure x86_64
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+##[group]Run test ! -e .lake/build/lib/lean/Jsp000821.olean
+test ! -e .lake/build/lib/lean/Jsp000821.olean
+test ! -e .lake/build/lib/lean/Strengthened.olean
+lake build 2>&1 | tee ../evidence/build.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+✔ [8706/8707] Built Jsp000821 (28s)
+Build completed successfully (8707 jobs).
+##[group]Run lake env lean "$AXIOMS_FILE" 2>&1 | tee ../evidence/axioms.log
+lake env lean "$AXIOMS_FILE" 2>&1 | tee ../evidence/axioms.log
+n=$(tr -s '\n ' ' ' < ../evidence/axioms.log \
+  | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+test "$n" -eq "$AXIOMS_COUNT"
+if grep -q sorryAx ../evidence/axioms.log; then exit 1; fi
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+'Jsp000821.erdos_988' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_openCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.erdos_988_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.tendsto_minCapDiscrepancy_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.schmidt_beck_minCapDiscrepancy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jsp000821.jsp_000821' depends on axioms: [propext, Classical.choice, Quot.sound]
+##[group]Run jq --arg root "$GITHUB_WORKSPACE/proof" --arg commit "$PROOF_COMMIT" \
+jq --arg root "$GITHUB_WORKSPACE/proof" --arg commit "$PROOF_COMMIT" \
+  '.project.root = $root | .project.commit = $commit' \
+  "harness/verification/targets-$PART.json" > evidence/targets.json
+lake_bin="$(cd proof && elan which lake)"
+python3 awards/skills/lean-verify/scripts/audit.py run evidence/targets.json \
+  --out "$GITHUB_WORKSPACE/evidence/audit" --lake "$lake_bin"
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+/home/runner/work/jsp-000821-erdos-988/jsp-000821-erdos-988/evidence/audit/result.json
+##[group]Run checker="$(dirname "$(elan which lean)")/leanchecker"
+checker="$(dirname "$(elan which lean)")/leanchecker"
+test -x "$checker"
+lake env "$checker" "$MODULE" 2>&1 | tee ../evidence/leanchecker.log
+echo "leanchecker exit code: 0" | tee -a ../evidence/leanchecker.log
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+leanchecker exit code: 0
+##[group]Run lake env lean ../harness/verification/AuditBridge.lean 2>&1 | tee ../evidence/bridge.log
+lake env lean ../harness/verification/AuditBridge.lean 2>&1 | tee ../evidence/bridge.log
+n=$(tr -s '\n ' ' ' < ../evidence/bridge.log \
+  | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+test "$n" -eq 2
+if grep -q sorryAx ../evidence/bridge.log; then exit 1; fi
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+def AuditBridge.OriginalQuestion : Prop :=
+Tendsto (fun n => ⨅ P, ⨅ (_ : P.card = n), AuditBridge.D P) atTop (𝓝 ⊤)
+AuditBridge.original_question : AuditBridge.OriginalQuestion
+'AuditBridge.original_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditBridge.exists_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+##[group]Run test -z "$(git -C proof status --porcelain)"
+test -z "$(git -C proof status --porcelain)"
+(cd proof && sha256sum -c ../evidence/inputs.sha256)
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+  PART: submitted
+  PROOF_COMMIT: 4e7849fd978f2005de0f026840699c84372f4d27
+  MODULE: Jsp000821
+  AXIOMS_FILE: AxiomCheck.lean
+  AXIOMS_COUNT: 7
+##[endgroup]
+AxiomCheck.lean: OK
+Jsp000821.lean: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+lean-toolchain: OK
