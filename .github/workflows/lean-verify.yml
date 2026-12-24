@@ -1,0 +1,148 @@
+# Self-check of the submitted proof commit and of the later supplement.
+# It changes nothing in either proof.
+name: lean-verify
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, strengthened-114]
+    paths:
+      - .github/workflows/lean-verify.yml
+      - verification/targets-*.json
+      - verification/AuditBridge.lean
+      - Strengthened.lean
+      - StrengthenedAxiomCheck.lean
+permissions:
+  contents: read
+env:
+  AWARDS_COMMIT: f6ef7124a8569d2549c2614c6cf64e8da9b32d5e
+  BASE_SHA256: 849dd9b9dbf34390db708549b110e282a69f377fb8ee8d10dfda4a8bb31b32ee
+  AUDIT_SHA256: 5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07
+jobs:
+  verify:
+    name: ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: submitted
+            commit: 4e7849fd978f2005de0f026840699c84372f4d27
+            module: Jsp000821
+            axioms_file: AxiomCheck.lean
+            axioms_count: 7
+          - part: supplement
+            commit: ${{ github.sha }}
+            module: Strengthened
+            axioms_file: StrengthenedAxiomCheck.lean
+            axioms_count: 10
+    env:
+      PART: ${{ matrix.part }}
+      PROOF_COMMIT: ${{ matrix.commit }}
+      MODULE: ${{ matrix.module }}
+      AXIOMS_FILE: ${{ matrix.axioms_file }}
+      AXIOMS_COUNT: ${{ matrix.axioms_count }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the self-check files
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out the proof commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ matrix.commit }}
+          path: proof
+          persist-credentials: false
+      - name: Check out the prize repository's lean-verify script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: TheJustinSunPrize/awards
+          ref: ${{ env.AWARDS_COMMIT }}
+          path: awards
+          sparse-checkout: skills/lean-verify
+          persist-credentials: false
+      - name: Confirm the pinned inputs
+        run: |
+          mkdir -p evidence
+          test "$(git -C proof rev-parse HEAD)" = "$PROOF_COMMIT"
+          test -z "$(git -C proof status --porcelain)"
+          echo "$AUDIT_SHA256  awards/skills/lean-verify/scripts/audit.py" | sha256sum -c -
+          echo "$BASE_SHA256  proof/Jsp000821.lean" | sha256sum -c -
+          (cd proof && sha256sum *.lean lakefile.toml lake-manifest.json lean-toolchain) \
+            | tee evidence/inputs.sha256
+      - name: Install the pinned toolchain and the Mathlib cache
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: proof
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Record the environment
+        working-directory: proof
+        run: |
+          {
+            date -u +%Y-%m-%dT%H:%M:%SZ
+            uname -srm
+            lake --version
+            lake env lean --version
+            git -C .lake/packages/mathlib rev-parse HEAD
+          } | tee ../evidence/environment.txt
+      - name: Clean build
+        working-directory: proof
+        run: |
+          test ! -e .lake/build/lib/lean/Jsp000821.olean
+          test ! -e .lake/build/lib/lean/Strengthened.olean
+          lake build 2>&1 | tee ../evidence/build.log
+      - name: Axioms of every listed theorem
+        if: ${{ !cancelled() }}
+        working-directory: proof
+        run: |
+          lake env lean "$AXIOMS_FILE" 2>&1 | tee ../evidence/axioms.log
+          n=$(tr -s '\n ' ' ' < ../evidence/axioms.log \
+            | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+          test "$n" -eq "$AXIOMS_COUNT"
+          if grep -q sorryAx ../evidence/axioms.log; then exit 1; fi
+      - name: lean-verify audit
+        run: |
+          jq --arg root "$GITHUB_WORKSPACE/proof" --arg commit "$PROOF_COMMIT" \
+            '.project.root = $root | .project.commit = $commit' \
+            "harness/verification/targets-$PART.json" > evidence/targets.json
+          lake_bin="$(cd proof && elan which lake)"
+          python3 awards/skills/lean-verify/scripts/audit.py run evidence/targets.json \
+            --out "$GITHUB_WORKSPACE/evidence/audit" --lake "$lake_bin"
+      - name: Replay the compiled proof in the Lean kernel
+        if: ${{ !cancelled() }}
+        working-directory: proof
+        run: |
+          checker="$(dirname "$(elan which lean)")/leanchecker"
+          test -x "$checker"
+          lake env "$checker" "$MODULE" 2>&1 | tee ../evidence/leanchecker.log
+          echo "leanchecker exit code: 0" | tee -a ../evidence/leanchecker.log
+      - name: Check the independent statement of the problem
+        if: ${{ !cancelled() && matrix.part == 'submitted' }}
+        working-directory: proof
+        run: |
+          lake env lean ../harness/verification/AuditBridge.lean 2>&1 | tee ../evidence/bridge.log
+          n=$(tr -s '\n ' ' ' < ../evidence/bridge.log \
+            | grep -oF 'depends on axioms: [propext, Classical.choice, Quot.sound]' | wc -l)
+          test "$n" -eq 2
+          if grep -q sorryAx ../evidence/bridge.log; then exit 1; fi
+      - name: Confirm the proof files did not change
+        if: ${{ !cancelled() }}
+        run: |
+          test -z "$(git -C proof status --porcelain)"
+          (cd proof && sha256sum -c ../evidence/inputs.sha256)
+      - name: Keep the logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lean-verify-${{ matrix.part }}
+          path: evidence
+          retention-days: 90

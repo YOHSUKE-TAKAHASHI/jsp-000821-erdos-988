@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": {
+    "root": "/replaced-by-the-workflow",
+    "repository": "https://github.com/YOHSUKE-TAKAHASHI/jsp-000821-erdos-988",
+    "commit": "0000000000000000000000000000000000000000",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "problems": [
+    {
+      "id": "JSP-000821-supplement",
+      "source": "https://www.erdosproblems.com/988",
+      "requirements": [
+        {
+          "id": "better-constant",
+          "description": "Not required by the problem. For every nonempty finite P on the unit sphere, |P| <= 114 D(P)^4, and (N/114)^(1/4) <= min D(P) over |P| = N, with the definitions of Jsp000821.lean.",
+          "targets": [
+            "fourth_power_114",
+            "extremal_114",
+            "l2_exact"
+          ],
+          "coverage": "pending"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "fourth_power_114",
+      "problem": "JSP-000821-supplement",
+      "role": "theorem",
+      "module": "Strengthened",
+      "source": "Strengthened.lean",
+      "declaration": "Jsp000821.Strengthened.card_le_114_mul_discrepancy_pow_four"
+    },
+    {
+      "id": "extremal_114",
+      "problem": "JSP-000821-supplement",
+      "role": "theorem",
+      "module": "Strengthened",
+      "source": "Strengthened.lean",
+      "declaration": "Jsp000821.Strengthened.minCapDiscrepancy_lower_bound_114"
+    },
+    {
+      "id": "l2_exact",
+      "problem": "JSP-000821-supplement",
+      "role": "theorem",
+      "module": "Strengthened",
+      "source": "Strengthened.lean",
+      "declaration": "Jsp000821.Strengthened.improved_l2_exact"
+    }
+  ]
+}

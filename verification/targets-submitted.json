@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "project": {
+    "root": "/replaced-by-the-workflow",
+    "repository": "https://github.com/YOHSUKE-TAKAHASHI/jsp-000821-erdos-988",
+    "commit": "4e7849fd978f2005de0f026840699c84372f4d27",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "problems": [
+    {
+      "id": "JSP-000821",
+      "source": "https://www.erdosproblems.com/988",
+      "requirements": [
+        {
+          "id": "original-question",
+          "description": "For n-point sets P on the unit sphere in R^3, with D(P) the maximum over spherical caps C of | |C ∩ P| - alpha_C |P| | and alpha_C the normalized area of C, the minimum of D(P) over |P| = n tends to infinity.",
+          "targets": [
+            "extremal_limit",
+            "closed_caps",
+            "combined"
+          ],
+          "coverage": "pending"
+        },
+        {
+          "id": "variants",
+          "description": "Additional forms submitted with the proof, not required by the problem: open caps, explicit cap area, indexed points, and the bound (1/12) N^(1/4).",
+          "targets": [
+            "open_caps",
+            "explicit_area",
+            "indexed_points",
+            "quantitative_bound"
+          ],
+          "coverage": "pending"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "closed_caps",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.erdos_988"
+    },
+    {
+      "id": "open_caps",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.erdos_988_openCap"
+    },
+    {
+      "id": "explicit_area",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.erdos_988_formula"
+    },
+    {
+      "id": "indexed_points",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.erdos_988_indexed"
+    },
+    {
+      "id": "extremal_limit",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.tendsto_minCapDiscrepancy_atTop"
+    },
+    {
+      "id": "quantitative_bound",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.schmidt_beck_minCapDiscrepancy_lower_bound"
+    },
+    {
+      "id": "combined",
+      "problem": "JSP-000821",
+      "role": "theorem",
+      "module": "Jsp000821",
+      "source": "Jsp000821.lean",
+      "declaration": "Jsp000821.jsp_000821"
+    }
+  ]
+}

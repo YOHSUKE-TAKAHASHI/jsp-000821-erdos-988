@@ -36,9 +36,20 @@ The seven target theorems contain no `sorry` or `admit` and, in the audit output
 - `Jsp000821.schmidt_beck_minCapDiscrepancy_lower_bound`
 - `Jsp000821.jsp_000821`
 
+## Supplement: A Better Constant (`Strengthened.lean`)
+
+`Strengthened.lean` is a later addition. It is not part of the proof commit submitted to the prize (`4e7849fd978f2005de0f026840699c84372f4d27`). It imports `Jsp000821.lean`, which is unchanged, and uses the same definitions. With $D(P)$ = `capDiscrepancy P`, it proves:
+
+- `Jsp000821.Strengthened.card_le_114_mul_discrepancy_pow_four`: $|P| \le 114\, D(P)^4$ for every nonempty finite $P \subseteq S^2$.
+- `Jsp000821.Strengthened.minCapDiscrepancy_lower_bound_114`: $(N/114)^{1/4} \le$ `minCapDiscrepancy N` for every $N \ge 1$.
+
+The factor in front of $N^{1/4}$ rises from $1/12 \approx 0.083$ to $114^{-1/4} \approx 0.306$. The proof applies the moment bounds to the shifted kernel $((1 + \langle x, y \rangle)/2)^m$, keeps the diagonal terms for $m \ge N$, and sums the whole tail exactly.
+
+This improves an explicit constant in a formal proof. The $N^{1/4}$ rate is Beck's (1984), and the supplement does not claim the best constant known in the literature. `StrengthenedAxiomCheck.lean` prints the axioms used.
+
 ## Relation to Earlier Lean Work
 
-An earlier complete Lean 4 formalization of this theorem is public in [`plby/lean-proofs`](https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos988.lean) (`Erdos988.erdos_988`, first committed there on 2026-08-17; formal authors listed as Codex and GPT-5.6 Sol). It also follows the Stolarsky / Bilyk–Brauchart route, and its quantitative bound `|P| ≤ 512 · D(P)^4` has a better constant than the `(1/12) · N^(1/4)` proved here. This repository does not claim to be the first formalization. See `ATTRIBUTION.md`.
+An earlier complete Lean 4 formalization of this theorem is public in [`plby/lean-proofs`](https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos988.lean) (`Erdos988.erdos_988`, first committed there on 2026-08-17; formal authors listed as Codex and GPT-5.6 Sol). It also follows the Stolarsky / Bilyk–Brauchart route, and its quantitative bound `|P| ≤ 512 · D(P)^4` has a better constant than the `(1/12) · N^(1/4)` in `Jsp000821.lean`. The later supplement `Strengthened.lean` proves `|P| ≤ 114 · D(P)^4`; its shifted kernel and diagonal bound also appear in that earlier file. This repository does not claim to be the first formalization. See `ATTRIBUTION.md`.
 
 ## Build & Verification Instructions
 
@@ -46,6 +57,7 @@ An earlier complete Lean 4 formalization of this theorem is public in [`plby/lea
 lake exe cache get
 lake build
 lake env lean AxiomCheck.lean
+lake env lean StrengthenedAxiomCheck.lean
 ```
 
-The same build and axiom check run in GitHub Actions (`.github/workflows/build.yml`).
+The build and the check of the seven target theorems run in GitHub Actions (`.github/workflows/build.yml`). A longer self-check of the submitted commit and of the supplement is in `.github/workflows/lean-verify.yml`.

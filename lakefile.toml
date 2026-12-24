@@ -1,6 +1,6 @@
 name = "jsp-000821"
 version = "0.1.0"
-defaultTargets = ["Jsp000821"]
+defaultTargets = ["Jsp000821", "Strengthened"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Jsp000821"
+
+[[lean_lib]]
+name = "Strengthened"
